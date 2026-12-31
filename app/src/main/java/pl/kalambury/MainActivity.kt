@@ -205,7 +205,11 @@ private fun GameScreen() {
                                 Text(current!!.level, color = muted, fontSize = 12.sp)
                             }
                         } else {
-                            Column(horizontalAlignment = Alignment.CenterHorizontally) {\n                                Text("HASŁO UKRYTE", color = muted, fontSize = 16.sp, fontWeight = FontWeight.Bold, letterSpacing = 2.sp)\n                                Spacer(Modifier.height(8.dp))\n                                Text("DOTKNIJ, ABY ODSŁONIĆ", color = accent, fontSize = 10.sp, fontWeight = FontWeight.Bold, letterSpacing = 1.sp)\n                            }
+                            Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                                Text("HASŁO UKRYTE", color = muted, fontSize = 16.sp, fontWeight = FontWeight.Bold, letterSpacing = 2.sp)
+                                Spacer(Modifier.height(8.dp))
+                                Text("DOTKNIJ, ABY ODSŁONIĆ", color = accent, fontSize = 10.sp, fontWeight = FontWeight.Bold, letterSpacing = 1.sp)
+                            }
                         }
                     }
                 }
