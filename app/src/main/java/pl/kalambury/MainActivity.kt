@@ -18,7 +18,7 @@ import androidx.compose.ui.unit.sp
 
 private data class Word(val text: String, val category: String, val level: String)
 
-private val words = listOf(
+private val baseWords = listOf(
     Word("Mycie zębów", "Czynności", "Łatwe"), Word("Jazda na rowerze", "Czynności", "Łatwe"),
     Word("Gotowanie zupy", "Czynności", "Łatwe"), Word("Taniec", "Czynności", "Łatwe"),
     Word("Odkurzanie", "Czynności", "Łatwe"), Word("Łowienie ryb", "Czynności", "Średnie"),
@@ -61,6 +61,124 @@ private val words = listOf(
     Word("Ping-pong", "Sport", "Łatwe"), Word("Skok o tyczce", "Sport", "Trudne"),
     Word("Kapitan statku", "Zawody", "Średnie"), Word("Kierowca autobusu", "Zawody", "Łatwe")
 )
+
+private val generatedWords = listOf(
+    "Szukanie",
+    "Otwieranie",
+    "Zamykanie",
+    "Przenoszenie",
+    "Podnoszenie",
+    "Zgubienie",
+    "Pakowanie",
+    "Rozpakowywanie",
+    "Naprawianie",
+    "Malowanie",
+    "Rysowanie",
+    "Fotografowanie",
+    "Podlewanie",
+    "Wąchanie",
+    "Obserwowanie",
+    "Karmienie",
+    "Przygotowywanie",
+    "Czyszczenie",
+    "Zamiatanie",
+    "Wycieranie",
+    "Układanie",
+    "Przesuwanie",
+    "Chowanie",
+    "Odkrywanie",
+    "Budowanie",
+    "Rozbijanie",
+    "Zbieranie",
+    "Sortowanie",
+    "Wieszanie",
+    "Zdejmowanie",
+    "Wybieranie",
+    "Próbowanie"
+).flatMapIndexed { actionIndex, action ->
+    listOf(
+        "Czynności|starej skrzyni",
+        "Czynności|zgubionego klucza",
+        "Czynności|ukrytego skarbu",
+        "Czynności|mapy",
+        "Czynności|listu",
+        "Czynności|tajemniczej paczki",
+        "Czynności|parasola",
+        "Czynności|walizki",
+        "Czynności|namiotu",
+        "Czynności|hamaka",
+        "Przedmioty|roweru",
+        "Przedmioty|zegarka",
+        "Przedmioty|telefonu",
+        "Przedmioty|aparatu",
+        "Przedmioty|gitary",
+        "Przedmioty|odkurzacza",
+        "Przedmioty|mikrofalówki",
+        "Przedmioty|kompasu",
+        "Przedmioty|plecaka",
+        "Przedmioty|budzika",
+        "Zwierzęta|psa",
+        "Zwierzęta|kota",
+        "Zwierzęta|konia",
+        "Zwierzęta|słonia",
+        "Zwierzęta|żyrafy",
+        "Zwierzęta|pingwina",
+        "Zwierzęta|kangura",
+        "Zwierzęta|żółwia",
+        "Zwierzęta|papugi",
+        "Zwierzęta|jeża",
+        "Jedzenie|naleśników",
+        "Jedzenie|pierogów",
+        "Jedzenie|spaghetti",
+        "Jedzenie|tortu",
+        "Jedzenie|arbuza",
+        "Jedzenie|popcornu",
+        "Jedzenie|kanapki",
+        "Jedzenie|zupy",
+        "Jedzenie|lodów",
+        "Jedzenie|gofrów",
+        "Sport|piłki",
+        "Sport|rakiety tenisowej",
+        "Sport|nart",
+        "Sport|deskorolki",
+        "Sport|medalu",
+        "Sport|pucharu",
+        "Sport|roweru wyścigowego",
+        "Sport|bramki",
+        "Sport|kija hokejowego",
+        "Sport|skakanki",
+        "Zawody|strażaka",
+        "Zawody|lekarza",
+        "Zawody|kucharza",
+        "Zawody|mechanika",
+        "Zawody|detektywa",
+        "Zawody|astronauty",
+        "Zawody|fryzjera",
+        "Zawody|fotografa",
+        "Zawody|ogrodnika",
+        "Zawody|listonosza",
+        "Różne|bańki mydlanej",
+        "Różne|śnieżki",
+        "Różne|latawca",
+        "Różne|pudełka",
+        "Różne|prezentu",
+        "Różne|balonu",
+        "Różne|korony",
+        "Różne|maski",
+        "Różne|latarki",
+        "Różne|zegara"
+    ).mapIndexed { objectIndex, entry ->
+        val parts = entry.split("|", limit = 2)
+        val level = when ((actionIndex + objectIndex) % 3) {
+            0 -> "Łatwe"
+            1 -> "Średnie"
+            else -> "Trudne"
+        }
+        Word("$action ${parts[1]}", parts[0], level)
+    }
+}
+
+private val words = (baseWords + generatedWords).distinctBy { it.text }
 
 private val bg = Color(0xFF101114)
 private val panel = Color(0xFF1B1D22)
@@ -130,7 +248,7 @@ private fun GameScreen() {
                 Button(
                     onClick = {
                         if (remaining.isEmpty()) { used = emptySet(); current = null; shown = false }
-                        else { current = remaining.random(); used = used + current!!.text; shown = false }
+                        else { shown = false; current = remaining.random(); used = used + current!!.text }
                     },
                     modifier = Modifier.fillMaxWidth().height(58.dp),
                     colors = ButtonDefaults.buttonColors(containerColor = accent, contentColor = bg),
