@@ -192,7 +192,7 @@ private fun GameScreen() {
                 ChoiceRow(levels, level) { level = it; current = null; shown = false; used = emptySet() }
             }
             Column(horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(16.dp)) {
-                Surface(color = panel, shape = RoundedCornerShape(24.dp), modifier = Modifier.fillMaxWidth().height(190.dp)) {
+                Surface(onClick = { if (current != null) shown = !shown }, color = panel, shape = RoundedCornerShape(24.dp), modifier = Modifier.fillMaxWidth().height(190.dp)) {
                     Box(contentAlignment = Alignment.Center, modifier = Modifier.padding(22.dp)) {
                         if (current == null) {
                             Text("GOTOWY NA HASŁO?", color = muted, fontSize = 17.sp, fontWeight = FontWeight.SemiBold, textAlign = TextAlign.Center)
@@ -205,7 +205,7 @@ private fun GameScreen() {
                                 Text(current!!.level, color = muted, fontSize = 12.sp)
                             }
                         } else {
-                            Text("HASŁO UKRYTE", color = muted, fontSize = 16.sp, fontWeight = FontWeight.Bold, letterSpacing = 2.sp)
+                            Column(horizontalAlignment = Alignment.CenterHorizontally) {\n                                Text("HASŁO UKRYTE", color = muted, fontSize = 16.sp, fontWeight = FontWeight.Bold, letterSpacing = 2.sp)\n                                Spacer(Modifier.height(8.dp))\n                                Text("DOTKNIJ, ABY ODSŁONIĆ", color = accent, fontSize = 10.sp, fontWeight = FontWeight.Bold, letterSpacing = 1.sp)\n                            }
                         }
                     }
                 }
